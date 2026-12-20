@@ -19,8 +19,8 @@ class PhoneTests(unittest.TestCase):
 
 class TextTests(unittest.TestCase):
     def test_email(self):
-        self.assertEqual(clean_email("  contact@example.com "), ("contact@example.com", True))
-        self.assertEqual(email_key("contact@example.com"), email_key("contact@example.com"))
+        self.assertEqual(clean_email("  Ahmed@Example.com "), ("ahmed@example.com", True))
+        self.assertEqual(email_key("ahmed.mohamed+tag@gmail.com"), email_key("ahmedmohamed@gmail.com"))
         self.assertFalse(clean_email("not-an-email")[1])
     def test_arabic_norm(self):
         self.assertEqual(norm_text("أحمد مُحَمَّد"), norm_text("احمد محمد"))
@@ -31,9 +31,9 @@ class EndToEndTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / "in.csv"
             src.write_text("الاسم,رقم الموبايل,الإيميل,الشركة,المدينة\n"
-                           "أحمد محمد,01001234567,contact@example.com,عيادة النيل,القاهرة\n"
+                           "أحمد محمد,01001234567,ahmed@example.com,عيادة النيل,القاهرة\n"
                            "احمد محمد,+201001234567,,عيادة النيل,القاهرة\n"
-                           "سارة خالد,0501234567,contact@example.com,Glow,Dubai\n", encoding="utf-8")
+                           "سارة خالد,0501234567,sara@example.com,Glow,Dubai\n", encoding="utf-8")
             self.assertEqual(main([str(src), "--outdir", str(Path(d) / "out")]), 0)
             with (Path(d) / "out" / "clean.csv").open(encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
