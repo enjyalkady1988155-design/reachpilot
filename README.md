@@ -8,6 +8,21 @@ quality flags — in one stdlib-only Python file, at zero cost.
 
 ![ReachPilot demo — synthetic data](docs/screenshot.svg)
 
+![ReachPilot free sample](docs/demo.svg)
+
+## ▶ Free 50-row sample — try it in the browser
+
+Open **`index.html`** (double-click it, or serve the folder: `python3 -m http.server 8000`
+then visit `http://localhost:8000`). Paste/upload a CSV or load the synthetic demo, press
+**Clean my free sample**, and download `clean.csv`, `duplicates.csv` (audit trail) and
+`report.md`. It runs 100% locally (`reachpilot.js`, no network, no upload) and caps the free
+sample at 50 rows, reporting truncation instead of hiding it.
+
+**Positioning (30 Dec 2026):** ReachPilot is closed as a standalone project and lives on as an
+**add-on/upsell inside ZE Outsourcing and ZA Media offers**. No new cold outreach is sent from
+this repo or page — it only cleans lists a client hands over. If a firm from the December
+outreach replies on its own, the promised free 50-row sample is delivered with this tool.
+
 ## What it does
 
 Takes a CSV exported from chats, sheets or a CRM and produces three files:
@@ -48,6 +63,7 @@ Requires Python 3.9+ only — no installs, no network, no API keys.
 ```bash
 python3 clean_leads.py sample_leads.csv --outdir out --default-country EG
 python3 -m unittest test_clean_leads -v
+node test_reachpilot.js   # browser-engine tests, no installs
 ```
 
 ## Example output (synthetic demo, actually run)
@@ -104,8 +120,10 @@ nothing downstream works until the list is clean and deduplicated.
 
 ## Status (honest)
 
-Working pilot kit, tested end-to-end on synthetic data. Pre-revenue: packaged
-as a fixed-scope cleanup pilot (sample cleanup first), no paying client yet.
+Working add-on, tested end-to-end on synthetic data (Python CLI 6/6 tests +
+browser engine tests, re-run 30 Dec 2026). Pre-revenue, no paying client yet:
+December GCC outreach (44 emails / 37 firms + 28 follow-ups) got zero replies,
+so standalone selling stopped 30 Dec 2026 — ZE/ZA add-on only.
 
 ## Privacy note
 

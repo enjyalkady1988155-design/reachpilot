@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReachPilot — Free 50-Row Lead Cleanup Sample | ZE / ZA Add-on</title>
+<meta name="description" content="Clean a free 50-row sample of your lead list locally in your browser: phone normalisation, duplicate removal with audit trail, before/after report. A ZE Outsourcing / ZA Media add-on by Enjy Alkady.">
+<style>
+:root{--ink:#141210;--gold:#c9a45c;--bg:#faf7f1;--card:#fff;--mut:#6b6459;--line:#e7dfd2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:960px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:var(--ink);color:var(--gold);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);margin:14px 0 8px;line-height:1.15}h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:17px;max-width:680px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 24px rgba(20,18,16,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px}.stat span{color:var(--mut);font-size:13px}
+button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+button.gold{background:var(--gold);color:var(--ink)}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:13px}
+select,input[type=file]{font-size:15px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+th{background:var(--bg)} .note{color:var(--mut);font-size:14px;line-height:1.6}
+[dir=rtl]{text-align:right} footer{color:var(--mut);font-size:14px;margin-top:30px;line-height:1.7}
+a{color:#8a6d2f}
+</style>
+</head>
+<body><div class="wrap">
+<span class="badge">ZE Outsourcing × ZA Media — Add-on</span>
+<h1>ReachPilot<br><span>Free 50-row lead cleanup sample</span></h1>
+<p class="sub">Messy lead list? Duplicate customers, phones in five formats, Arabic and English
+headers mixed together? Paste or upload a CSV and get a cleaned sample back — duplicates removed
+with a reason for every removed row, phones normalised to international format, and a before/after
+report. <strong>It runs 100% in your browser: your file is never uploaded anywhere.</strong></p>
+<p class="sub" dir="rtl" lang="ar">عيّنة مجانية ٥٠ صف: ننضّف قائمة الليدز من التكرار ونظبط أرقام التليفون
+لصيغة دولية، مع تقرير قبل/بعد — وكل ده بيحصل على جهازك، الملف مش بيترفع لأي مكان.</p>
+
+<div class="card">
+<h2>1 · Your sample (CSV, first 50 rows = free)</h2>
+<div class="row">
+<input type="file" id="file" accept=".csv,text/csv">
+<label>Local numbers are from
+<select id="country"><option>EG</option><option>AE</option><option>SA</option><option>KW</option>
+<option>QA</option><option>BH</option><option>OM</option><option>JO</option></select></label>
+<button class="ghost" id="demoBtn" type="button">Load synthetic demo data</button>
+</div>
+<textarea id="csv" placeholder="name,phone,email,company&#10;Ahmed Ali,01001234567,ahmed@example.com,Noor Clinic&#10;…or Arabic headers: الاسم,رقم الموبايل,الإيميل,الشركة"></textarea>
+<div class="row"><button class="gold" id="runBtn" type="button">Clean my free sample →</button>
+<span class="note" id="msg"></span></div>
+</div>
+
+<div class="card" id="result" hidden>
+<h2>2 · Before / after</h2>
+<div class="grid" id="stats"></div>
+<p class="note" id="trunc"></p>
+<h3>Cleaned rows (preview)</h3><div id="preview"></div>
+<h3>Removed duplicates — every row explained</h3><div id="dupPreview"></div>
+<div class="row">
+<button id="dlClean" type="button">⬇ clean.csv</button>
+<button id="dlDup" type="button">⬇ duplicates.csv (audit)</button>
+<button id="dlReport" type="button">⬇ report.md</button>
+</div>
+<p class="note">Like the sample? The full list is cleaned the same way as a ZE/ZA add-on —
+reply to Enjy with your full CSV and she returns clean.csv + duplicates.csv + report.
+No new cold outreach is sent by this page; it only cleans what you give it.</p>
+</div>
+
+<div class="card"><h2>How it works</h2>
+<ol class="note" style="font-size:15px">
+<li>Recognises Arabic + English headers (الاسم / رقم الموبايل / name / whatsapp…).</li>
+<li>Normalises phones for 18 Arab countries, incl. Arabic-Indic digits (٠١٠٠…) and +/00/local forms.</li>
+<li>Merges duplicates by phone, email, or same name + company — keeping the most complete row.</li>
+<li>Flags invalid/missing data instead of silently deleting it.</li>
+</ol>
+<p class="note">Prefer offline / bigger files? The same engine ships as a Python CLI in this repo:
+<code>python3 clean_leads.py leads.csv --outdir out --default-country EG</code></p></div>
+
+<footer>ReachPilot is an add-on/upsell inside <strong>ZE Outsourcing</strong> and <strong>ZA Media</strong>
+offers (closed as a standalone project, 30 Dec 2026) · Built by <strong>Enjy Alkady</strong> ·
+All demo data is synthetic · <a href="https://github.com/enjyalkady1988155-design/reachpilot">Source on GitHub</a></footer>
+</div>
+<script src="reachpilot.js"></script>
+<script>
+var DEMO=["الاسم,رقم الموبايل,الإيميل,الشركة,المدينة",
+"أحمد علي,01001234567,ahmed@example.com,عيادة النور,القاهرة",
+"Ahmed Ali,+20 100 123 4567,ahmed+ads@example.com,عيادة النور,القاهرة",
+"سارة عمر,0501234567,sara@example.com,Studio Sara,دبي",
+"Sara Omar,00971501234567,sara@example.com,Studio Sara,Dubai",
+"خالد حسن,٠١١١٢٣٤٥٦٧٨,khaled@example.com,مطعم الأصيل,الجيزة",
+"Mona Samy,+966501234567,mona@example.com,Salon Mona,الرياض",
+"Bad Row,999,not-an-email,,",
+"ليلى كريم,01098765432,laila@example.com,عيادة النور,القاهرة"].join("\n");
+var last=null;
+function $(id){return document.getElementById(id);}
+$("demoBtn").onclick=function(){$("csv").value=DEMO;$("msg").textContent="Synthetic demo loaded — press Clean.";};
+$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){$("csv").value=r.result;$("msg").textContent=f.name+" loaded locally (not uploaded).";};r.readAsText(f);};
+function table(headers,rows){if(!rows.length)return "<p class=note>None.</p>";
+ var h="<table><tr>"+headers.map(function(x){return "<th>"+x+"</th>";}).join("")+"</tr>";
+ rows.slice(0,15).forEach(function(r){h+="<tr>"+headers.map(function(x){
+  return "<td>"+String(r[x]==null?"":r[x]).replace(/</g,"&lt;")+"</td>";}).join("")+"</tr>";});
+ return h+"</table>";}
+$("runBtn").onclick=function(){
+ if(!$("csv").value.trim()){$("msg").textContent="Paste a CSV or load the demo first.";return;}
+ last=ReachPilot.cleanLeads($("csv").value,{defaultCountry:$("country").value,limit:50});
+ var s=last.summary;
+ $("stats").innerHTML=[[s.input_rows,"rows before"],[s.clean_rows,"clean rows"],
+  [s.duplicates_removed+" ("+s.duplicate_pct+"%)","duplicates removed"],
+  [s.reachable,"reachable (valid phone/email)"],[s.invalid_phone,"invalid phones"],
+  [s.invalid_email,"invalid emails"]].map(function(x){
+  return '<div class="stat"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>";}).join("");
+ $("trunc").textContent=s.truncated_to_free_sample?
+  "Free sample = first 50 of "+s.total_rows_in_file+" rows. The full file is cleaned in the paid add-on.":"";
+ $("preview").innerHTML=table(last.headers.concat(["quality_flags","duplicates_merged"]),last.clean);
+ $("dupPreview").innerHTML=table(last.headers.concat(["removed_reason","kept_row_id"]),last.duplicates);
+ $("result").hidden=false;$("result").scrollIntoView({behavior:"smooth"});};
+function download(name,text){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}));
+ a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$("dlClean").onclick=function(){if(last)download("clean.csv",last.cleanCSV);};
+$("dlDup").onclick=function(){if(last)download("duplicates.csv",last.duplicatesCSV);};
+$("dlReport").onclick=function(){if(!last)return;var s=last.summary;
+ download("report.md","# ReachPilot — Free Sample Report\n\n| Metric | Count |\n|---|---|\n"+
+ "| Rows before | "+s.input_rows+" |\n| Clean rows | "+s.clean_rows+" |\n| Duplicates removed | "+
+ s.duplicates_removed+" ("+s.duplicate_pct+"%) |\n| Reachable | "+s.reachable+
+ " |\n| Invalid phone | "+s.invalid_phone+" |\n| Invalid email | "+s.invalid_email+
+ " |\n\nCleaned locally in-browser by ReachPilot (ZE/ZA add-on). No data was uploaded.\n");};
+</script></body></html>
